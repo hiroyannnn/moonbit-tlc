@@ -87,15 +87,20 @@ def install_moon(tmp):
     dest.rename(home)
 
 
+def setup(*, with_moon):
+    TOOLS.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=TOOLS) as tmp:
+        install_tlc(Path(tmp))
+        if with_moon:
+            install_moon(Path(tmp))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--moon", action="store_true", help="also install the pinned MoonBit toolchain"
     )
     args = parser.parse_args()
-    TOOLS.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=TOOLS) as tmp:
-        install_tlc(Path(tmp))
-        if args.moon:
-            install_moon(Path(tmp))
-            print('export MOON_HOME="$PWD/.tools/moon" PATH="$PWD/.tools/moon/bin:$PATH"')
+    setup(with_moon=args.moon)
+    if args.moon:
+        print('export MOON_HOME="$PWD/.tools/moon" PATH="$PWD/.tools/moon/bin:$PATH"')

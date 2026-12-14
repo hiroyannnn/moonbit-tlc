@@ -40,7 +40,7 @@ def show(trace):
         print(f"  {index}  {label}  {state}{suffix}")
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(
         prog="python3 -m moonbit_tlc", description="Check a finite MoonBit model with TLC."
     )
@@ -58,7 +58,7 @@ def main():
             sub.add_argument(
                 "-o", "--out", type=Path, help="output directory (default out/PACKAGE_NAME)"
             )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.command == "replay":
         trace = json.loads(args.trace.read_text(encoding="utf-8"))
         check_replay(args.package, trace)
