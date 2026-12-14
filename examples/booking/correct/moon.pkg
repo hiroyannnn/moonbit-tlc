@@ -1,0 +1,6 @@
+import {
+  "hiroyannnn/moonbit-tlc" @tlc,
+  "hiroyannnn/moonbit-tlc/examples/booking",
+}
+
+pkgtype(kind: "executable")

@@ -1,0 +1,12 @@
+{
+  "tlc": {
+    "version": "1.7.4",
+    "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88"
+  },
+  "moon": {
+    "version": "0.10.13+cbb11c36f",
+    "core": "d36b64c42df3019d9da87291e40738e90623c0380d0e200a62156091fb00c176",
+    "linux-x86_64": "ef643f267d5ee075dbafd54b44b0a26c55116340515dca07294c2a0b83479a8b",
+    "darwin-aarch64": "8f33fbbdca7af16034cce40af12661a0aa50d92afa32abadac9a1964dcd57766"
+  }
+}
