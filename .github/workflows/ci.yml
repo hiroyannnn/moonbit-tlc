@@ -15,8 +15,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Install pinned MoonBit and TLA+ Tools
-        run: python3 scripts/setup.py --moon
+      - name: Run the booking demo from scratch and with cached tools
+        run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          ./scripts/demo.sh
+          sha256sum out/demo/correct/graph.json out/demo/broken/trace.json > "$RUNNER_TEMP/demo.sha256"
+          ./scripts/demo.sh
+          sha256sum --check "$RUNNER_TEMP/demo.sha256"
       - name: Check models, compare TLC graphs and replay the violation
         run: |
           export JAVA_HOME="$JAVA_HOME_17_X64"

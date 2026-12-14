@@ -4,6 +4,25 @@
 
 Write a finite state machine in ordinary MoonBit, check it with TLC, then replay a counterexample through the same MoonBit function.
 
+## 1コマンドで二重予約を再現する
+
+このブランチをクローンするか ZIP を展開し、`moon.mod` のあるディレクトリで実行します。Apple Silicon の macOS または Linux x86-64 で、Python 3.12、Java 17、curl、tar を用意してください。
+
+```sh
+./scripts/demo.sh
+```
+
+初回はインターネット接続が必要です。[固定した SHA-256](toolchain.json) を照合して MoonBit と TLA+ Tools を `.tools/` に展開します。再実行では同じツールを再利用します。システムやシェルの設定は変更しません。
+
+1. 正常版は `PASS`。到達3状態、操作名付き4遷移を確認できます。
+2. 故障版は `FAIL` が期待値です。TLC が `BookA → BookB` を見つけ、MoonBit が同じ操作列で二重予約を再現します。
+
+最後に **`Demo passed.`** が出ればデモは成功です。反例は `out/demo/broken/trace.json` に残ります。検査の失敗、予想と違う反例、再生の不一致はデモのエラーになります。
+
+[初回プレビュー v0.1.0](https://github.com/hiroyannnn/moonbit-tlc/releases/tag/v0.1.0) の配布物にはこのコマンドが含まれません。そちらでは[リリースの手順](https://github.com/hiroyannnn/moonbit-tlc/blob/v0.1.0/README.md#quick-start)を使ってください。
+
+## 検査する仕様
+
 **最後の1席を、AとBの両方に売ってしまう操作順はあるか。** [予約の仕様](examples/booking/model.mbt)を通常の `moon check` と `moon test` にかけ、同じ `step` から TLA+ を生成して TLC で調べます。アプリの実装言語には依存しません。
 
 ```moonbit
